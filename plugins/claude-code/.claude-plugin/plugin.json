@@ -1,0 +1,22 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "tmux-mcp",
+  "version": "0.1.1",
+  "description": "Use tmux for long-running work inside your Termius tabs: registers the tmux MCP server and the tmux-remote-ops skill, with a bundled single-file runtime.",
+  "author": {
+    "name": "wuzhengmao"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/wuzhengmao/tmux-mcp",
+  "repository": "https://github.com/wuzhengmao/tmux-mcp",
+  "keywords": [
+    "tmux",
+    "mcp",
+    "terminal",
+    "wsl",
+    "remote"
+  ],
+  "skills": [
+    "./"
+  ]
+}

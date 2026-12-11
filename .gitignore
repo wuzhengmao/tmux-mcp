@@ -1,4 +1,8 @@
 node_modules/
 build/
+# 根 runtime 是 bundle 产物，只在开发时生成后由 sync 复制进插件包；
+# 插件包内的 runtime / SKILL / POLICY 必须入库（Claude Code marketplace 直接复制
+# 仓库目录，不跑 npm 生命周期），因此不再忽略 plugins/*/ 下的生成物。
+/runtime/
 .DS_Store
 *.log

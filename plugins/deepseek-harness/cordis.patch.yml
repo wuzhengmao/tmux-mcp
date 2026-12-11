@@ -1,0 +1,11 @@
+# dsh-tmux-mcp · bundle patch layer
+#
+# 一行 Host 插件：包根入口 lib/index.js 是 Host 半端（ESM，只有具名导出
+# { name, inject, apply }，绝不能有 default export —— DSH loader 会把 ESM
+# 默认导出当成插件本体，从而丢掉 name / inject 元数据）。
+#
+# 本包不需要任何配置项：runtime 校验、MCP 注册与 skill / 常驻约定的装载
+# 全部由插件自己在运行时完成。
+- insert:
+    - id: tmux-mcp
+      name: dsh-tmux-mcp

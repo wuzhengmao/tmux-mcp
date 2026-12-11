@@ -1,0 +1,41 @@
+{
+  "name": "cc-tmux-mcp",
+  "version": "0.1.1",
+  "tmuxMcpVersion": "0.2.2",
+  "type": "module",
+  "description": "Claude Code plugin: registers the tmux MCP server and the tmux-remote-ops skill, using a bundled single-file Node runtime.",
+  "license": "MIT",
+  "files": [
+    ".claude-plugin",
+    ".mcp.json",
+    "hooks",
+    "skills",
+    "lib",
+    "scripts",
+    "runtime",
+    "LICENSE",
+    "README.md",
+    "POLICY.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node --check lib/runtime.mjs && node --check scripts/launch.mjs && node --check scripts/sync-runtime.mjs",
+    "pretest": "node scripts/sync-runtime.mjs",
+    "test": "node --test tests/runtime.test.mjs tests/bundle.test.mjs tests/launch.test.mjs",
+    "sync": "node scripts/sync-runtime.mjs",
+    "sync:check": "node scripts/sync-runtime.mjs --check",
+    "prepack": "node scripts/sync-runtime.mjs",
+    "prepublishOnly": "npm run verify",
+    "verify": "npm run check && npm test && npm run sync:check"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wuzhengmao/tmux-mcp.git",
+    "directory": "plugins/claude-code"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  }
+}

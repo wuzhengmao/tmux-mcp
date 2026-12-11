@@ -1,0 +1,4 @@
+# runtime 单文件带版本戳与 sha256；任何换行符转换都会破坏校验，
+# 因此对 .cjs 构建产物禁用 Git 的文本换行转换。
+runtime/*.cjs -text
+*.cjs -text

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "tmux MCP",
+    "description": "用 tmux 承载远端与本机长任务：在 Termius 的真实 tab 里跑构建、跟踪日志、并行验证。装好即用，内置单文件 MCP runtime 与配套 skill。",
+    "detail": "README.md"
+  }
+}

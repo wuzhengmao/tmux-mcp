@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "tmux": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/scripts/launch.mjs"
+      ],
+      "env": {
+        "TMUX_MCP_CLIENT": "cc"
+      }
+    }
+  }
+}

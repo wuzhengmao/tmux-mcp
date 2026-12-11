@@ -8,6 +8,11 @@
     "build": "tsc",
     "start": "node build/index.js",
     "dev": "tsc -w",
+    "bundle": "node scripts/bundle.mjs",
+    "test": "npm run build && node --test \"test/*.test.mjs\"",
+    "smoke": "npm run build && node scripts/smoke.mjs",
+    "probe": "node scripts/probe.mjs",
+    "verify": "npm run build && node --test \"test/*.test.mjs\" && npm run bundle && node --check runtime/tmux-mcp-server.cjs",
     "check-release": "npm run build && npm publish --dry-run",
     "release": "npm run build && npm publish"
   },
@@ -32,14 +37,15 @@
   "devDependencies": {
     "@types/node": "^20.10.5",
     "@types/uuid": "^10.0.0",
+    "esbuild": "^0.25.0",
     "typescript": "^5.3.3"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nickgnd/tmux-mcp.git"
+    "url": "git+https://github.com/wuzhengmao/tmux-mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/nickgnd/tmux-mcp/issues"
+    "url": "https://github.com/wuzhengmao/tmux-mcp/issues"
   },
-  "homepage": "https://github.com/nickgnd/tmux-mcp#readme"
+  "homepage": "https://github.com/wuzhengmao/tmux-mcp#readme"
 }

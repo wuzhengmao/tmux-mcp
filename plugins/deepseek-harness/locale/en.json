@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "tmux MCP",
+    "description": "Run long tasks in tmux on remote hosts or locally: builds, log tailing, and parallel checks inside the real Termius tab. Ships with a bundled single-file MCP runtime and skill.",
+    "detail": "README.md"
+  }
+}

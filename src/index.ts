@@ -611,14 +611,25 @@ async function main() {
   try {
     const { values } = parseArgs({
       options: {
-        'shell-type': { type: 'string', default: 'bash', short: 's' }
+        'shell-type': { type: 'string', short: 's' },
+        // 运行方式：auto / native / wsl。auto 在 Windows 上用 wsl，其它平台用 native。
+        'via': { type: 'string' },
+        // 直接指定 tmux 可执行文件（非 PATH 安装）；与 --via 同时给出时本项优先。
+        'tmux-bin': { type: 'string' }
       }
     });
 
-    // Set shell configuration
+    // Set shell configuration：CLI > 环境变量 > bash。
     tmux.setShellConfig({
-      type: values['shell-type'] as string
+      type: (values['shell-type'] ?? process.env.TMUX_MCP_SHELL_TYPE ?? 'bash') as string
     });
+
+    // 命令前缀优先级：CLI > 环境变量 > 平台自动判断。
+    const prefix = tmux.resolveTmuxPrefix({
+      via: values['via'] ?? process.env.TMUX_MCP_VIA,
+      tmuxBin: values['tmux-bin'] ?? process.env.TMUX_MCP_TMUX_BIN,
+    });
+    tmux.setTmuxPrefix(prefix);
 
     // Start the MCP server
     const transport = new StdioServerTransport();

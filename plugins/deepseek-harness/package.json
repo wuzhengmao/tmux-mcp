@@ -1,0 +1,54 @@
+{
+  "name": "dsh-tmux-mcp",
+  "version": "0.1.1",
+  "tmuxMcpVersion": "0.2.2",
+  "type": "module",
+  "description": "Connects the tmux MCP server to DeepSeek Harness: registers the tmux MCP server and the tmux-remote-ops skill, using a bundled single-file Node runtime.",
+  "license": "MIT",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "runtime",
+    "scripts",
+    "SKILL.md",
+    "POLICY.md",
+    "LICENSE",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "scripts": {
+    "check": "node --check lib/index.js && node --check lib/runtime.mjs && node --check lib/skill.mjs && node --check scripts/sync-runtime.mjs",
+    "pretest": "node scripts/sync-runtime.mjs",
+    "test": "node --test tests/runtime.test.mjs tests/skill.test.mjs tests/index.test.mjs tests/bundle.test.mjs",
+    "sync": "node scripts/sync-runtime.mjs",
+    "sync:check": "node scripts/sync-runtime.mjs --check",
+    "prepack": "node scripts/sync-runtime.mjs",
+    "prepublishOnly": "npm run verify",
+    "verify": "npm run check && npm test && npm run sync:check"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wuzhengmao/tmux-mcp.git",
+    "directory": "plugins/deepseek-harness"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
