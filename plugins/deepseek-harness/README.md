@@ -18,7 +18,7 @@ MCP server 由 esbuild 打成 `runtime/tmux-mcp-server.cjs`（CJS 单文件，�
 
 ```bash
 # 从 npm 安装（推荐；固定版本，升级时改版本号）
-dsh plugin --profile web add dsh-tmux-mcp@0.1.1
+dsh plugin --profile web add dsh-tmux-mcp@0.1.2
 
 # 本地开发：先同步包内 runtime / SKILL / POLICY，再安装
 cd plugins/deepseek-harness && npm run sync
@@ -121,7 +121,7 @@ npm run verify        # 语法检查 + 副本一致性 + 全部单测
 | 现象 | 原因与处理 |
 | --- | --- |
 | 工具列表里没有 `mcp__tmux__*` | 先看日志；已经 `已注册 MCP 服务器` 但本会话没有工具，说明工具清单在会话开始时已定好，新开会话即可 |
-| 日志里 `找不到 MCP 运行时文件` | 安装包不完整。重新 `dsh plugin --profile web add dsh-tmux-mcp@0.1.1` |
+| 日志里 `找不到 MCP 运行时文件` | 安装包不完整。重新 `dsh plugin --profile web add dsh-tmux-mcp@0.1.2` |
 | `运行时版本 ... 与插件声明的 tmuxMcpVersion ... 不一致` | runtime 与插件版本分叉。重新安装，不要手工替换 runtime |
 | `sha256 不一致` | 文件损坏，或换行符被工具改写。重新安装；仓库侧请保持 `.gitattributes` 的 `-text` 规则 |
 | `需要 Node.js 20+` | 升级 DSH 使用的 Node |

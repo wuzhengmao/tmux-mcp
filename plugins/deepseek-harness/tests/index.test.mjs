@@ -92,6 +92,9 @@ test('apply 同步注册 skill，且不返回任何值', () => {
   assert.equal(skills.length, 1)
   assert.equal(skills[0].name, 'tmux-remote-ops')
   assert.ok(skills[0].content.length > 1000)
+  // DSH 的 register() 不给 source 补默认值，缺了它注册能过、catalog 也列得出来，
+  // 但真正加载 skill 时会抛 `source must be a string`。
+  assert.equal(typeof skills[0].source, 'string')
 })
 
 test('systemPrompt 服务存在时注册常驻约定段，name/order/text 正确', () => {

@@ -78,7 +78,7 @@ test('SKILL.md 与 POLICY.md 副本与仓库源文件逐字节一致', () => {
 test('package.json 的文件清单覆盖全部运行所需', () => {
   const pkg = readJson(join(PACKAGE_ROOT, 'package.json'))
   assert.equal(pkg.name, 'dsh-tmux-mcp')
-  assert.equal(pkg.version, '0.1.1')
+  assert.equal(pkg.version, '0.1.2')
   assert.equal(pkg.main, 'lib/index.js')
   assert.equal(pkg.type, 'module')
   for (const required of ['lib', 'runtime', 'scripts', 'SKILL.md', 'POLICY.md', 'LICENSE', 'cordis.patch.yml']) {

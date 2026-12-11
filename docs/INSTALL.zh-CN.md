@@ -55,7 +55,7 @@ wsl -e sudo apt install -y tmux
 `--profile` 必须指定，值是你平时启动 DSH 用的 profile 名（未显式指定时通常是 `web`）：
 
 ```bash
-dsh plugin --profile web add dsh-tmux-mcp@0.1.1
+dsh plugin --profile web add dsh-tmux-mcp@0.1.2
 ```
 
 装完**重启 DSH**（或重载 profile）。插件会自动：

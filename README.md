@@ -40,7 +40,7 @@ Model Context Protocol server that enables Claude Desktop to interact with and v
 ### 版本
 
 - MCP server：`0.2.2`
-- 插件：`dsh-tmux-mcp@0.1.1`、`cc-tmux-mcp@0.1.1`（各自 `package.json` 用
+- 插件：`dsh-tmux-mcp@0.1.2`、`cc-tmux-mcp@0.1.1`（各自 `package.json` 用
   `tmuxMcpVersion: "0.2.2"` 声明所打包的 MCP 版本，运行时校验会核对版本戳与 sha256）
 
 ## 插件安装与升级
@@ -52,7 +52,7 @@ Model Context Protocol server that enables Claude Desktop to interact with and v
 
 ```bash
 # 从 npm 安装（固定版本）
-dsh plugin --profile web add dsh-tmux-mcp@0.1.1
+dsh plugin --profile web add dsh-tmux-mcp@0.1.2
 
 # 本地开发：先生成包内 runtime / SKILL / POLICY，再安装
 cd plugins/deepseek-harness && npm run sync
